@@ -3,3 +3,5 @@ spring:
     name: lease-a-car-api
   main:
     banner-mode: off
+  liquibase:
+    change-log: db/changelog/db.changelog-master.xml
