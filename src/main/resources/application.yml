@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: lease-a-car-api
+  main:
+    banner-mode: off
