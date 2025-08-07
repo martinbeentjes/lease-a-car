@@ -47,6 +47,25 @@ The **Lease-a-car API** has the following _functional requirements_:
 - The broker and employees who keep track of the data must log into the API before any subsequent call can be made.
 - The identity should be validated every call.
 
+### Lease Rate
+
+Let the monthly cost be defined as the sum of two components:
+
+- The monthly amortized cost based on mileage,
+- The monthly interest payment based on the nett price.
+
+Given the following variables:
+
+- $M$: Total mileage,
+- $D$: Duration (in months)
+- $P$: Nett price,
+- $r$: Annual interest rate (as a percentage),
+
+
+then the monthly cost $C$ is calculated as:
+
+$$C = \left( \frac{\left( \frac{M}{12} \right) \cdot D}{P} \right) + \left( \frac{\left( \frac{r}{100} \right) \cdot P}{12} \right)$$
+
 ## Non-functional Requirements
 
 - The **Lease-a-car API** is built using Java 8+ w/ Springboot 2.1.x
