@@ -1,3 +1,5 @@
+# Lease a Car assignment
+
 # Assignment
 
 The goal of this assignment is to build a simple first version of a **Lease-a-car API**. The **Lease-a-car API** should be built according the microservices principles.
@@ -97,7 +99,7 @@ This assignment should be delivered in the following way:
 ## Tips and remarks
 
 - Think of what you're building as a real **Product**. Think of your end-users and what they want.
-- Choose a suitable data structure for modeling the car and customer data. 
+- Choose a suitable data structure for modeling the car and customer data.
 - Design your API in an intuitive way, design it according to the best practices of the API technology you choose
 - Work in an agile way! You might not be able to implement all of the features for this assignment in the alotted time,
   so be smart in picking the features you work on first.
