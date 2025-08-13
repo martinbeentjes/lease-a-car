@@ -58,14 +58,15 @@ class LeaseRateServiceTest {
     Car car = new Car(null, "BMW", "X5", "xDrive40i", 5, 85000.0, 63000.0, 340);
     Car savedCar = carService.createCar(car);
     Long carId = savedCar.id();
-    
-    LeaseRateCalculationRequest request = new LeaseRateCalculationRequest(
-        carId, 45000L, 60L, new BigDecimal("4.5"));
+
+    LeaseRateCalculationRequest request =
+        new LeaseRateCalculationRequest(carId, 45000L, 60L, new BigDecimal("4.5"));
 
     // When
     LeaseRateCalculationResult result = leaseRateService.calculateLeaseRate(request);
 
-    // Then - Expected result from README: € 239,76 per month (allowing for small rounding differences)
+    // Then - Expected result from README: € 239,76 per month (allowing for small rounding
+    // differences)
     assertThat(result).isNotNull();
     assertThat(result.car()).isEqualTo(savedCar);
     assertThat(result.monthlyLeaseRate()).isEqualTo(new BigDecimal("239.82"));

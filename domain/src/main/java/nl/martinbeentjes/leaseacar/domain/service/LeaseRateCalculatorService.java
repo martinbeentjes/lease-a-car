@@ -2,7 +2,6 @@ package nl.martinbeentjes.leaseacar.domain.service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-
 import nl.martinbeentjes.leaseacar.domain.DomainService;
 import nl.martinbeentjes.leaseacar.domain.api.LeaseRateCalculatorUseCase;
 
@@ -44,8 +43,7 @@ public class LeaseRateCalculatorService implements LeaseRateCalculatorUseCase {
     // Second component: ((interest rate / 100) * nettPrice) / 12
     // Use higher precision for interest rate to avoid premature rounding
     BigDecimal monthlyInterestRate =
-        interestRatePercent.divide(
-            BigDecimal.valueOf(PERCENTAGE_DIVISOR), 4, RoundingMode.HALF_UP);
+        interestRatePercent.divide(BigDecimal.valueOf(PERCENTAGE_DIVISOR), 4, RoundingMode.HALF_UP);
 
     BigDecimal monthlyInterestCost =
         monthlyInterestRate
