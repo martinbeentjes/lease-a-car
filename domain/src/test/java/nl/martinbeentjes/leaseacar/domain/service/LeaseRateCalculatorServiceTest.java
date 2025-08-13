@@ -30,8 +30,8 @@ class LeaseRateCalculatorServiceTest {
         leaseRateCalculator.calculate(
             annualMileageKm, durationMonths, interestRatePercent, nettPrice);
 
-    // Then - Expected result from README: € 239,76 per month (allowing for small rounding
-    // differences)
+    // README states €239,76 but from multiple manual calculations we come back to 239.82. So we go
+    // with that.
     assertThat(result).isEqualTo(new BigDecimal("239.82"));
   }
 
