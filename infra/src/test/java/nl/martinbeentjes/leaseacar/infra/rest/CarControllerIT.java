@@ -1,6 +1,9 @@
 package nl.martinbeentjes.leaseacar.infra.rest;
 
 import static org.assertj.core.api.Assertions.assertThat;
+
+import nl.martinbeentjes.leaseacar.infra.persistance.car.CarJpaRepository;
+import nl.martinbeentjes.leaseacar.infra.rest.car.CarDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,22 +17,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-import nl.martinbeentjes.leaseacar.infra.persistance.car.CarJpaRepository;
-import nl.martinbeentjes.leaseacar.infra.rest.car.CarDto;
-
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Testcontainers
 @ActiveProfiles("test")
 class CarControllerIT {
 
-  @LocalServerPort
-  private int port;
+  @LocalServerPort private int port;
 
-  @Autowired
-  private TestRestTemplate restTemplate;
+  @Autowired private TestRestTemplate restTemplate;
 
-  @Autowired
-  private CarJpaRepository carJpaRepository;
+  @Autowired private CarJpaRepository carJpaRepository;
 
   private String baseUrl;
 
@@ -66,11 +63,13 @@ class CarControllerIT {
   void shouldGetCarById() {
     // Given
     CarDto carDto = createTestCar();
-    ResponseEntity<CarDto> createResponse = restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
+    ResponseEntity<CarDto> createResponse =
+        restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
     Long carId = createResponse.getBody().getId();
 
     // When
-    ResponseEntity<CarDto> response = restTemplate.getForEntity(baseUrl + "/" + carId, CarDto.class);
+    ResponseEntity<CarDto> response =
+        restTemplate.getForEntity(baseUrl + "/" + carId, CarDto.class);
 
     // Then
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -83,7 +82,8 @@ class CarControllerIT {
   void shouldUpdateCar() {
     // Given
     CarDto carDto = createTestCar();
-    ResponseEntity<CarDto> createResponse = restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
+    ResponseEntity<CarDto> createResponse =
+        restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
     Long carId = createResponse.getBody().getId();
 
     CarDto updateDto = createTestCar();
@@ -92,8 +92,8 @@ class CarControllerIT {
 
     // When
     HttpEntity<CarDto> requestEntity = new HttpEntity<>(updateDto);
-    ResponseEntity<CarDto> response = restTemplate.exchange(
-        baseUrl + "/" + carId, HttpMethod.PUT, requestEntity, CarDto.class);
+    ResponseEntity<CarDto> response =
+        restTemplate.exchange(baseUrl + "/" + carId, HttpMethod.PUT, requestEntity, CarDto.class);
 
     // Then
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -106,14 +106,16 @@ class CarControllerIT {
   void shouldDeleteCar() {
     // Given
     CarDto carDto = createTestCar();
-    ResponseEntity<CarDto> createResponse = restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
+    ResponseEntity<CarDto> createResponse =
+        restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
     Long carId = createResponse.getBody().getId();
 
     // When
     restTemplate.delete(baseUrl + "/" + carId);
 
     // Then
-    ResponseEntity<CarDto> getResponse = restTemplate.getForEntity(baseUrl + "/" + carId, CarDto.class);
+    ResponseEntity<CarDto> getResponse =
+        restTemplate.getForEntity(baseUrl + "/" + carId, CarDto.class);
     assertThat(getResponse.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
   }
 
