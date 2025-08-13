@@ -2,20 +2,17 @@ package nl.martinbeentjes.leaseacar.domain.service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-
 import nl.martinbeentjes.leaseacar.domain.DomainService;
 import nl.martinbeentjes.leaseacar.domain.api.LeaseRateCalculatorUseCase;
 
 /**
  * Service for calculating lease rates based on the specified formula.
- * 
- * Formula: Leaserate = ((( mileage / 12 ) * duration ) / Nett price) + ((( Interest rate / 100 ) * Nett price) / 12 )
- * 
- * Where:
- * - mileage: annual mileage in kilometers
- * - duration: contract duration in months
- * - interest rate: annual interest rate as percentage
- * - nett price: the nett price of the car
+ *
+ * <p>Formula: Leaserate = ((( mileage / 12 ) * duration ) / Nett price) + ((( Interest rate / 100 )
+ * * Nett price) / 12 )
+ *
+ * <p>Where: - mileage: annual mileage in kilometers - duration: contract duration in months -
+ * interest rate: annual interest rate as percentage - nett price: the nett price of the car
  */
 @DomainService
 public class LeaseRateCalculatorService implements LeaseRateCalculatorUseCase {
@@ -34,29 +31,32 @@ public class LeaseRateCalculatorService implements LeaseRateCalculatorUseCase {
     validateInputs(annualMileageKm, durationMonths, interestRatePercent, nettPrice);
 
     // First component: ((mileage / 12) * duration) / nettPrice
-    BigDecimal monthlyMileage = BigDecimal.valueOf(annualMileageKm)
-        .divide(BigDecimal.valueOf(MONTHS_PER_YEAR), DECIMAL_PLACES, RoundingMode.HALF_UP);
-    
-    BigDecimal totalMileageCost = monthlyMileage
-        .multiply(BigDecimal.valueOf(durationMonths))
-        .divide(nettPrice, DECIMAL_PLACES, RoundingMode.HALF_UP);
+    BigDecimal monthlyMileage =
+        BigDecimal.valueOf(annualMileageKm)
+            .divide(BigDecimal.valueOf(MONTHS_PER_YEAR), DECIMAL_PLACES, RoundingMode.HALF_UP);
+
+    BigDecimal totalMileageCost =
+        monthlyMileage
+            .multiply(BigDecimal.valueOf(durationMonths))
+            .divide(nettPrice, DECIMAL_PLACES, RoundingMode.HALF_UP);
 
     // Second component: ((interest rate / 100) * nettPrice) / 12
-    BigDecimal monthlyInterestRate = interestRatePercent
-        .divide(BigDecimal.valueOf(PERCENTAGE_DIVISOR), DECIMAL_PLACES, RoundingMode.HALF_UP);
-    
-    BigDecimal monthlyInterestCost = monthlyInterestRate
-        .multiply(nettPrice)
-        .divide(BigDecimal.valueOf(MONTHS_PER_YEAR), DECIMAL_PLACES, RoundingMode.HALF_UP);
+    BigDecimal monthlyInterestRate =
+        interestRatePercent.divide(
+            BigDecimal.valueOf(PERCENTAGE_DIVISOR), DECIMAL_PLACES, RoundingMode.HALF_UP);
+
+    BigDecimal monthlyInterestCost =
+        monthlyInterestRate
+            .multiply(nettPrice)
+            .divide(BigDecimal.valueOf(MONTHS_PER_YEAR), DECIMAL_PLACES, RoundingMode.HALF_UP);
 
     // Total monthly lease rate
-    return totalMileageCost.add(monthlyInterestCost)
-        .setScale(DECIMAL_PLACES, RoundingMode.HALF_UP);
+    return totalMileageCost.add(monthlyInterestCost).setScale(DECIMAL_PLACES, RoundingMode.HALF_UP);
   }
 
   /**
    * Validates the input parameters for the lease rate calculation.
-   * 
+   *
    * @param annualMileageKm annual mileage in kilometers
    * @param durationMonths contract duration in months
    * @param interestRatePercent annual interest rate as percentage

@@ -2,13 +2,11 @@ package nl.martinbeentjes.leaseacar.infra.persistance.car;
 
 import java.util.Collection;
 import java.util.Optional;
-
+import nl.martinbeentjes.leaseacar.domain.model.Car;
+import nl.martinbeentjes.leaseacar.domain.spi.CarRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
-
-import nl.martinbeentjes.leaseacar.domain.model.Car;
-import nl.martinbeentjes.leaseacar.domain.spi.CarRepository;
 
 @Repository
 public class CarRepositoryAdapter implements CarRepository {

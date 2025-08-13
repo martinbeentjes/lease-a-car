@@ -2,7 +2,6 @@ package nl.martinbeentjes.leaseacar.domain.spi;
 
 import java.util.Collection;
 import java.util.Optional;
-
 import nl.martinbeentjes.leaseacar.domain.model.Car;
 
 public interface CarRepository {
