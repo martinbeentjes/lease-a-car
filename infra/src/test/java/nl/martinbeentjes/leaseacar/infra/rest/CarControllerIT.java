@@ -1,131 +1,150 @@
 package nl.martinbeentjes.leaseacar.infra.rest;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-import nl.martinbeentjes.leaseacar.infra.persistance.car.CarJpaRepository;
-import nl.martinbeentjes.leaseacar.infra.rest.car.CarDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import nl.martinbeentjes.leaseacar.infra.persistance.car.CarJpaRepository;
+import nl.martinbeentjes.leaseacar.infra.rest.car.CarDto;
+
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureMockMvc
 @Testcontainers
 @ActiveProfiles("test")
 class CarControllerIT {
 
-  @LocalServerPort private int port;
+  @Autowired private MockMvc mockMvc;
 
-  @Autowired private TestRestTemplate restTemplate;
+  @Autowired private ObjectMapper objectMapper;
 
   @Autowired private CarJpaRepository carJpaRepository;
 
-  private String baseUrl;
-
   @BeforeEach
   void setUp() {
-    baseUrl = "http://localhost:" + port + "/v1/cars";
     carJpaRepository.deleteAll();
   }
 
   @Test
-  void shouldCreateCar() {
+  @WithMockUser(roles = {"LEASE_AGENT"})
+  void shouldCreateCar() throws Exception {
     // Given
-    CarDto carDto = new CarDto();
-    carDto.setMake("BMW");
-    carDto.setModel("X5");
-    carDto.setVersion("xDrive40i");
-    carDto.setNumberOfDoors(5);
-    carDto.setGrossPrice(85000.0);
-    carDto.setNettPrice(75000.0);
-    carDto.setHorsePower(340);
+    CarDto carDto = createTestCar();
+    String carJson = objectMapper.writeValueAsString(carDto);
 
-    // When
-    ResponseEntity<CarDto> response = restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
-
-    // Then
-    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
-    assertThat(response.getBody()).isNotNull();
-    assertThat(response.getBody().getId()).isNotNull();
-    assertThat(response.getBody().getMake()).isEqualTo("BMW");
-    assertThat(response.getBody().getModel()).isEqualTo("X5");
+    // When & Then
+    mockMvc
+        .perform(post("/v1/cars").contentType(MediaType.APPLICATION_JSON).content(carJson))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.id").exists())
+        .andExpect(jsonPath("$.make").value("BMW"))
+        .andExpect(jsonPath("$.model").value("X5"));
   }
 
   @Test
-  void shouldGetCarById() {
-    // Given
+  @WithMockUser(roles = {"LEASE_AGENT"})
+  void shouldGetCarById() throws Exception {
+    // Given - Create a car first
     CarDto carDto = createTestCar();
-    ResponseEntity<CarDto> createResponse =
-        restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
-    Long carId = createResponse.getBody().getId();
+    String carJson = objectMapper.writeValueAsString(carDto);
 
-    // When
-    ResponseEntity<CarDto> response =
-        restTemplate.getForEntity(baseUrl + "/" + carId, CarDto.class);
+    String carResponse =
+        mockMvc
+            .perform(post("/v1/cars").contentType(MediaType.APPLICATION_JSON).content(carJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
 
-    // Then
-    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-    assertThat(response.getBody()).isNotNull();
-    assertThat(response.getBody().getId()).isEqualTo(carId);
-    assertThat(response.getBody().getMake()).isEqualTo("BMW");
+    CarDto createdCar = objectMapper.readValue(carResponse, CarDto.class);
+    Long carId = createdCar.getId();
+
+    // When & Then
+    mockMvc
+        .perform(get("/v1/cars/" + carId))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").value(carId))
+        .andExpect(jsonPath("$.make").value("BMW"))
+        .andExpect(jsonPath("$.model").value("X5"));
   }
 
   @Test
-  void shouldUpdateCar() {
-    // Given
+  @WithMockUser(roles = {"LEASE_AGENT"})
+  void shouldUpdateCar() throws Exception {
+    // Given - Create a car first
     CarDto carDto = createTestCar();
-    ResponseEntity<CarDto> createResponse =
-        restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
-    Long carId = createResponse.getBody().getId();
+    String carJson = objectMapper.writeValueAsString(carDto);
 
+    String carResponse =
+        mockMvc
+            .perform(post("/v1/cars").contentType(MediaType.APPLICATION_JSON).content(carJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+
+    CarDto createdCar = objectMapper.readValue(carResponse, CarDto.class);
+    Long carId = createdCar.getId();
+
+    // Create update DTO
     CarDto updateDto = createTestCar();
     updateDto.setVersion("xDrive40i M Sport");
     updateDto.setGrossPrice(87000.0);
+    String updateJson = objectMapper.writeValueAsString(updateDto);
 
-    // When
-    HttpEntity<CarDto> requestEntity = new HttpEntity<>(updateDto);
-    ResponseEntity<CarDto> response =
-        restTemplate.exchange(baseUrl + "/" + carId, HttpMethod.PUT, requestEntity, CarDto.class);
-
-    // Then
-    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-    assertThat(response.getBody()).isNotNull();
-    assertThat(response.getBody().getVersion()).isEqualTo("xDrive40i M Sport");
-    assertThat(response.getBody().getGrossPrice()).isEqualTo(87000.0);
+    // When & Then
+    mockMvc
+        .perform(
+            put("/v1/cars/" + carId).contentType(MediaType.APPLICATION_JSON).content(updateJson))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.version").value("xDrive40i M Sport"))
+        .andExpect(jsonPath("$.grossPrice").value(87000.0));
   }
 
   @Test
-  void shouldDeleteCar() {
-    // Given
+  @WithMockUser(roles = {"LEASE_AGENT"})
+  void shouldDeleteCar() throws Exception {
+    // Given - Create a car first
     CarDto carDto = createTestCar();
-    ResponseEntity<CarDto> createResponse =
-        restTemplate.postForEntity(baseUrl, carDto, CarDto.class);
-    Long carId = createResponse.getBody().getId();
+    String carJson = objectMapper.writeValueAsString(carDto);
 
-    // When
-    restTemplate.delete(baseUrl + "/" + carId);
+    String carResponse =
+        mockMvc
+            .perform(post("/v1/cars").contentType(MediaType.APPLICATION_JSON).content(carJson))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
 
-    // Then
-    ResponseEntity<CarDto> getResponse =
-        restTemplate.getForEntity(baseUrl + "/" + carId, CarDto.class);
-    assertThat(getResponse.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+    CarDto createdCar = objectMapper.readValue(carResponse, CarDto.class);
+    Long carId = createdCar.getId();
+
+    // When & Then
+    mockMvc.perform(delete("/v1/cars/" + carId)).andExpect(status().isNoContent());
+
+    // Verify car is deleted
+    mockMvc.perform(get("/v1/cars/" + carId)).andExpect(status().isNotFound());
   }
 
   @Test
-  void shouldReturnNotFoundForNonExistentCar() {
-    // When
-    ResponseEntity<CarDto> response = restTemplate.getForEntity(baseUrl + "/999", CarDto.class);
-
-    // Then
-    assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+  @WithMockUser(roles = {"LEASE_AGENT"})
+  void shouldReturnNotFoundForNonExistentCar() throws Exception {
+    // When & Then
+    mockMvc.perform(get("/v1/cars/999")).andExpect(status().isNotFound());
   }
 
   private CarDto createTestCar() {
