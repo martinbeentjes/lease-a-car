@@ -30,6 +30,8 @@ public class WebSecurityConfiguration {
                     .hasRole("BROKER")
                     .requestMatchers("/v1/car/**")
                     .hasRole("LEASE_AGENT")
+                    .requestMatchers("/v1/lease-contracts")
+                    .hasRole("LEASE_AGENT")
                     .anyRequest()
                     .authenticated())
         .build();
