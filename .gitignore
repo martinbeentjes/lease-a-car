@@ -122,3 +122,6 @@ nbdist/
 
 # Private key
 /infra/src/main/resources/lac.pem
+
+
+db/**

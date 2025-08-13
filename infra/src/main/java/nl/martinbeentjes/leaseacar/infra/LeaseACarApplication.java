@@ -47,6 +47,14 @@ public class LeaseACarApplication {
   @Bean
   public CommandLineRunner loadTestData() {
     return args -> {
+      logger.info("Checking if test data needs to be loaded");
+
+      // Only load test data if the database is empty
+      if (carJpaRepository.count() > 0) {
+        logger.info("Database already contains data, skipping test data load");
+        return;
+      }
+
       logger.info("Loading test data");
       carJpaRepository.deleteAll();
 
@@ -82,6 +90,8 @@ public class LeaseACarApplication {
 
           carJpaRepository.save(car);
         }
+
+        logger.info("Test data loaded successfully");
       } catch (Exception e) {
         throw new RuntimeException("Failed to load test data", e);
       }
