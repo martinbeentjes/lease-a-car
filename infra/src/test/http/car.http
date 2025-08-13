@@ -1,4 +1,40 @@
-### get cal cars
-GET http://localhost:8080/v1/cars
+### Get all cars (paginated)
+GET http://localhost:8080/v1/cars?page=0&size=10
+Accept: application/json
+
+### Get car by ID
+GET http://localhost:8080/v1/cars/1
+Accept: application/json
+
+### Create a new car
+POST http://localhost:8080/v1/cars
 Content-Type: application/json
-Authorization: Bearer eyJraWQiOiJrZXktMSIsImFsZyI6IlJTMjU2In0.eyJpc3MiOiJodHRwczovL2lkcC5sZWFzZWFjYXIuY29tIiwic3ViIjoidXNlcjEyMyIsImlhdCI6MTc1NTA4MjgwOCwiZXhwIjoxNzU1MDg2NDA4LCJlbWFpbCI6ImFnZW50QGxlYXNlYWNhci5jb20iLCJyb2xlcyI6WyJST0xFX1VTRVIiLCJST0xFX0xFQVNFX0FHRU5UIl0sImF1ZCI6WyJteS1iYWNrZW5kLWNsaWVudC1pZCJdfQ.Sm-0-9qKgN6FgkK6dCBZb35P6Gsi2YrQ_OraP7EXFiUu0VzLjppNPHrVG0PhSxmsTklb23WuRvhSI5ni3NCP45G_PQUDtfTISgLE182RyXSq5q_byfK6LyD9CUPcHpSkiwJFm9FSNOxIOGIkjNvBDmfC7Ajci9SjK8H0YmFsMjVH3Hel4oXKZ4tavGjuWkVLPrlYS6Qzfnkxeq6tvU0W18uwlBPlHe6vvbRkBOZnWRvGoARl-k2be2NMElObjryMK077WK5H0tI1fIgfUqYBcGbfY0F-rAt1u-tkUjsWf6W5rRY1S8_VhoAZ_7K-0xUhOBqs2SmTNU4MA-TQpK-EQg
+Accept: application/json
+
+{
+  "make": "BMW",
+  "model": "X5",
+  "version": "xDrive40i",
+  "numberOfDoors": 5,
+  "grossPrice": 85000.00,
+  "nettPrice": 75000.00,
+  "horsePower": 340
+}
+
+### Update an existing car
+PUT http://localhost:8080/v1/cars/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "make": "BMW",
+  "model": "X5",
+  "version": "xDrive40i M Sport",
+  "numberOfDoors": 5,
+  "grossPrice": 87000.00,
+  "nettPrice": 77000.00,
+  "horsePower": 340
+}
+
+### Delete a car
+DELETE http://localhost:8080/v1/cars/1
