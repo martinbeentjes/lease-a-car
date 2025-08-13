@@ -1,13 +1,5 @@
 package nl.martinbeentjes.leaseacar.infra.security;
 
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jws;
-import io.jsonwebtoken.Jwts;
-import jakarta.annotation.PostConstruct;
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
@@ -19,6 +11,7 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,6 +19,15 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jws;
+import io.jsonwebtoken.Jwts;
+import jakarta.annotation.PostConstruct;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 // @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -54,6 +56,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       throws ServletException, IOException {
 
     logger.info("Processing JWT authentication");
+
+    // Skip JWT processing if there's already an authenticated user (e.g., from @WithMockUser)
+    if (SecurityContextHolder.getContext().getAuthentication() != null && 
+        SecurityContextHolder.getContext().getAuthentication().isAuthenticated()) {
+      logger.info("User already authenticated, skipping JWT processing");
+      filterChain.doFilter(request, response);
+      return;
+    }
 
     // Skip JWT processing if public key is not available
     if (publicKey == null) {

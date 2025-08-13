@@ -3,7 +3,7 @@
 
 create table customers
 (
-    id           bigint generated always as IDENTITY,
+    id           bigint generated always as IDENTITY PRIMARY KEY,
     name         VARCHAR(255) not null,
     address      VARCHAR(255) not null,
     house_number INT          not null,

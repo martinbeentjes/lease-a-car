@@ -3,7 +3,7 @@
 
 create table cars
 (
-    id              bigint GENERATED ALWAYS AS IDENTITY,
+    id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     make            VARCHAR(255)     not null,
     model           VARCHAR(255)     not null,
     version         VARCHAR(255)     not null,

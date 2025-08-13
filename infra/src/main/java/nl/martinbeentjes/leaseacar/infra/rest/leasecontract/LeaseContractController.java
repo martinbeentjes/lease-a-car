@@ -1,11 +1,8 @@
 package nl.martinbeentjes.leaseacar.infra.rest.leasecontract;
 
-import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.stream.Collectors;
-import nl.martinbeentjes.leaseacar.domain.model.LeaseContract;
-import nl.martinbeentjes.leaseacar.domain.model.LeaseContractStatus;
-import nl.martinbeentjes.leaseacar.domain.service.LeaseContractService;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +13,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
+import nl.martinbeentjes.leaseacar.domain.model.LeaseContract;
+import nl.martinbeentjes.leaseacar.domain.model.LeaseContractStatus;
+import nl.martinbeentjes.leaseacar.domain.service.LeaseContractService;
 
 /** REST controller for lease contract operations. */
 @RestController
@@ -48,7 +50,7 @@ public class LeaseContractController {
             parameters.startDate());
 
     LeaseContractResponseDto response = leaseContractMapper.toDto(leaseContract);
-    return ResponseEntity.ok(response);
+    return ResponseEntity.created(java.net.URI.create("/v1/lease-contracts/" + response.id())).body(response);
   }
 
   /** Gets a lease contract by ID. */

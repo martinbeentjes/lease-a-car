@@ -7,5 +7,6 @@
 
     <include file="migrations/20250813_1-create-cars-table.sql" relativeToChangelogFile="true"/>
     <include file="migrations/20250813_2_create-customers-table.sql" relativeToChangelogFile="true"/>
+    <include file="migrations/20250813_3-create-lease-contracts-table.sql" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
