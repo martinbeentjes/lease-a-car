@@ -34,7 +34,7 @@ class CustomerControllerIT {
             "+31612345678");
     String content = objectMapper.writeValueAsString(customerDto);
     mvc.perform(
-            post("/v1/customer/create").contentType(MediaType.APPLICATION_JSON).content(content))
+            post("/v1/customers/create").contentType(MediaType.APPLICATION_JSON).content(content))
         .andExpect(status().isForbidden());
   }
 }

@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@RequestMapping("/v1/customer")
+@RequestMapping("/v1/customers")
 class CustomerController {
   private static final Logger logger = LoggerFactory.getLogger(CustomerController.class);
 

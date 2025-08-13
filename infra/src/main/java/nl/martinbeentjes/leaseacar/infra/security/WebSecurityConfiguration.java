@@ -26,7 +26,7 @@ public class WebSecurityConfiguration {
                 authorize
                     .requestMatchers("/actuator/**")
                     .permitAll()
-                    .requestMatchers("/v1/customer/**")
+                    .requestMatchers("/v1/customers/**")
                     .hasRole("BROKER")
                         .requestMatchers("/v1/car/**")
                         .hasRole("LEASE_AGENT")
