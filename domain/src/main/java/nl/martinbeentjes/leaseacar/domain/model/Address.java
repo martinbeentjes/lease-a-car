@@ -9,7 +9,7 @@ public record Address(
     int houseNumber,
     String houseNumberAddition) {
   public Address(
-          String street, String postalCode, String city, int houseNumber, String houseNumberAddition) {
+      String street, String postalCode, String city, int houseNumber, String houseNumberAddition) {
     this.street = street;
     this.postalCode = postalCode;
     this.city = city;

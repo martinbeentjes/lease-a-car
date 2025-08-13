@@ -33,11 +33,6 @@ public class CustomerPersistenceMapper {
         entity.name,
         entity.email,
         entity.phoneNumber,
-        new Address(
-                entity.address,
-                entity.postalCode,
-                entity.city,
-                entity.houseNumber
-        ));
+        new Address(entity.address, entity.postalCode, entity.city, entity.houseNumber));
   }
 }
