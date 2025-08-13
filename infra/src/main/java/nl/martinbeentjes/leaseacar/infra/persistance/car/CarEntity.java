@@ -1,4 +1,4 @@
-package nl.martinbeentjes.leaseacar.infra.persistance;
+package nl.martinbeentjes.leaseacar.infra.persistance.car;
 
 import jakarta.persistence.*;
 

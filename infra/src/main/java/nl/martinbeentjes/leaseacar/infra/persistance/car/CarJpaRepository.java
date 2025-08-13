@@ -1,4 +1,4 @@
-package nl.martinbeentjes.leaseacar.infra.persistance;
+package nl.martinbeentjes.leaseacar.infra.persistance.car;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
