@@ -1,6 +1,8 @@
 package nl.martinbeentjes.leaseacar.infra.persistance.car;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "cars")
@@ -9,13 +11,25 @@ public class CarEntity {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id = null;
 
-  private String make;
-  private String model;
-  private String version;
+  @NotBlank private String make;
+
+  @NotBlank private String model;
+
+  @NotBlank private String version;
+
+  @Min(1)
   private int numberOfDoors;
+
+  @Min(0)
   private int co2Emission;
+
+  @Min(0)
   private int grossPrice;
+
+  @Min(0)
   private int nettPrice;
+
+  @Min(1)
   private int horsePower;
 
   public String getMake() {
