@@ -1,0 +1,65 @@
+package nl.martinbeentjes.leaseacar.domain.spi;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
+import nl.martinbeentjes.leaseacar.domain.model.Customer;
+
+public class InMemoryCustomerRepository implements CustomerRepository {
+  private final Map<Long, Customer> customers = new HashMap<>();
+  private final AtomicLong idGenerator = new AtomicLong(1);
+
+  @Override
+  public Long createCustomer(Customer customer) {
+    long id = idGenerator.getAndIncrement();
+    Customer customerWithId = customer.withId(id);
+    customers.put(id, customerWithId);
+    return id;
+  }
+
+  @Override
+  public boolean deleteCustomer(long id) {
+    return customers.remove(id) != null;
+  }
+
+  @Override
+  public void updateCustomer(Customer customer) {
+    customers.put(customer.id(), customer);
+  }
+
+  @Override
+  public Optional<Customer> findById(long id) {
+    return Optional.ofNullable(customers.get(id));
+  }
+
+  @Override
+  public Optional<Customer> findByEmail(String email) {
+    return customers.values().stream()
+        .filter(customer -> customer.email().equals(email))
+        .findFirst();
+  }
+
+  @Override
+  public Iterable<Customer> findByCity(String city) {
+    return customers.values().stream()
+        .filter(customer -> customer.address().city().equals(city))
+        .collect(Collectors.toList());
+  }
+
+  @Override
+  public Iterable<Customer> findAll(int offset, int limit) {
+    return customers.values().stream().skip(offset).limit(limit).collect(Collectors.toList());
+  }
+
+  // Helper methods for testing
+  public void clear() {
+    customers.clear();
+    idGenerator.set(1);
+  }
+
+  public int size() {
+    return customers.size();
+  }
+}
