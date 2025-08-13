@@ -7,8 +7,8 @@ public class CarDto {
   private String version;
   private int numberOfDoors;
   private int co2Emission;
-  private int grossPrice;
-  private int nettPrice;
+  private Double grossPrice;
+  private Double nettPrice;
   private int horsePower;
 
   // Default constructor for JSON deserialization
@@ -21,8 +21,8 @@ public class CarDto {
       String version,
       int numberOfDoors,
       int co2Emission,
-      int grossPrice,
-      int nettPrice,
+      Double grossPrice,
+      Double nettPrice,
       int horsePower) {
     this.id = id;
     this.make = make;
@@ -84,19 +84,19 @@ public class CarDto {
     this.co2Emission = co2Emission;
   }
 
-  public int getGrossPrice() {
+  public Double getGrossPrice() {
     return grossPrice;
   }
 
-  public void setGrossPrice(int grossPrice) {
+  public void setGrossPrice(Double grossPrice) {
     this.grossPrice = grossPrice;
   }
 
-  public int getNettPrice() {
+  public Double getNettPrice() {
     return nettPrice;
   }
 
-  public void setNettPrice(int nettPrice) {
+  public void setNettPrice(Double nettPrice) {
     this.nettPrice = nettPrice;
   }
 

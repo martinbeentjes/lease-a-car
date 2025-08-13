@@ -7,6 +7,6 @@ public record Car(
     String version,
     int numberOfDoors,
     int co2Emission,
-    int grossPrice,
-    int nettPrice,
+    Double grossPrice,
+    Double nettPrice,
     int horsePower) {}

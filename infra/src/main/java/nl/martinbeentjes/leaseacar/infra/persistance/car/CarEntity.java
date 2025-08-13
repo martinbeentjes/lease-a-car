@@ -24,10 +24,10 @@ public class CarEntity {
   private int co2Emission;
 
   @Min(0)
-  private int grossPrice;
+  private Double grossPrice;
 
   @Min(0)
-  private int nettPrice;
+  private Double nettPrice;
 
   @Min(1)
   private int horsePower;
@@ -80,19 +80,19 @@ public class CarEntity {
     this.co2Emission = co2Emission;
   }
 
-  public int getGrossPrice() {
+  public Double getGrossPrice() {
     return grossPrice;
   }
 
-  public void setGrossPrice(int grossPrice) {
+  public void setGrossPrice(Double grossPrice) {
     this.grossPrice = grossPrice;
   }
 
-  public int getNettPrice() {
+  public @Min(0) Double getNettPrice() {
     return nettPrice;
   }
 
-  public void setNettPrice(int nettPrice) {
+  public void setNettPrice(Double nettPrice) {
     this.nettPrice = nettPrice;
   }
 
