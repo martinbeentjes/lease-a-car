@@ -119,3 +119,6 @@ nbdist/
 .nb-gradle/
 
 # End of https://www.toptal.com/developers/gitignore/api/maven,jetbrains+all,netbeans
+
+# Private key
+/infra/src/main/resources/lac.pem

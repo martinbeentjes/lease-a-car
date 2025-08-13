@@ -5,3 +5,21 @@ spring:
     banner-mode: off
   liquibase:
     change-log: db/changelog/db.changelog-master.xml
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb
+
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb
+    hikari:
+      driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+
+  mvc:
+    problemdetails:
+      enabled: true
