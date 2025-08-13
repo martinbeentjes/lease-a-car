@@ -20,8 +20,8 @@ public class CarEntity {
   @Min(1)
   private int numberOfDoors;
 
-  @Min(0)
-  private int co2Emission;
+  //  @Min(0)
+  //  private int co2Emission;
 
   @Min(0)
   private Double grossPrice;
@@ -72,13 +72,13 @@ public class CarEntity {
     this.numberOfDoors = numberOfDoors;
   }
 
-  public int getCo2Emission() {
-    return co2Emission;
-  }
-
-  public void setCo2Emission(int co2Emission) {
-    this.co2Emission = co2Emission;
-  }
+  //  public int getCo2Emission() {
+  //    return co2Emission;
+  //  }
+  //
+  //  public void setCo2Emission(int co2Emission) {
+  //    this.co2Emission = co2Emission;
+  //  }
 
   public Double getGrossPrice() {
     return grossPrice;

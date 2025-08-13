@@ -1,9 +1,12 @@
 services:
   postgres:
-    image: 'postgres:latest'
+    image: postgres:17
+    container_name: postgres
     environment:
-      - 'POSTGRES_DB=mydatabase'
-      - 'POSTGRES_PASSWORD=secret'
-      - 'POSTGRES_USER=myuser'
+      POSTGRES_USER: leaseacar
+      POSTGRES_PASSWORD: leaseacar
+      POSTGRES_DB: leaseacar
     ports:
-      - '5432'
+      - "5432:5432"
+    volumes:
+      - ./db/data:/var/lib/postgresql/data

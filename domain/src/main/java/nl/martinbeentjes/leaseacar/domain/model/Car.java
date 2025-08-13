@@ -6,7 +6,7 @@ public record Car(
     String model,
     String version,
     int numberOfDoors,
-    int co2Emission,
+    //    int co2Emission,
     Double grossPrice,
     Double nettPrice,
     int horsePower) {}

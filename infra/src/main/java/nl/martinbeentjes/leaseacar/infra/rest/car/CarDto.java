@@ -6,7 +6,7 @@ public class CarDto {
   private String model;
   private String version;
   private int numberOfDoors;
-  private int co2Emission;
+  //  private int co2Emission;
   private Double grossPrice;
   private Double nettPrice;
   private int horsePower;
@@ -20,7 +20,7 @@ public class CarDto {
       String model,
       String version,
       int numberOfDoors,
-      int co2Emission,
+      //      int co2Emission,
       Double grossPrice,
       Double nettPrice,
       int horsePower) {
@@ -29,7 +29,7 @@ public class CarDto {
     this.model = model;
     this.version = version;
     this.numberOfDoors = numberOfDoors;
-    this.co2Emission = co2Emission;
+    //    this.co2Emission = co2Emission;
     this.grossPrice = grossPrice;
     this.nettPrice = nettPrice;
     this.horsePower = horsePower;
@@ -76,13 +76,13 @@ public class CarDto {
     this.numberOfDoors = numberOfDoors;
   }
 
-  public int getCo2Emission() {
-    return co2Emission;
-  }
-
-  public void setCo2Emission(int co2Emission) {
-    this.co2Emission = co2Emission;
-  }
+  //  public int getCo2Emission() {
+  //    return co2Emission;
+  //  }
+  //
+  //  public void setCo2Emission(int co2Emission) {
+  //    this.co2Emission = co2Emission;
+  //  }
 
   public Double getGrossPrice() {
     return grossPrice;

@@ -17,11 +17,11 @@ public class CarPersistenceMapper {
     entity.setModel(car.model());
     entity.setVersion(car.version());
     entity.setNumberOfDoors(car.numberOfDoors());
-    entity.setCo2Emission(car.co2Emission());
+    //    entity.setCo2Emission(car.co2Emission());
     entity.setGrossPrice(car.grossPrice());
     entity.setNettPrice(car.nettPrice());
     entity.setHorsePower(car.horsePower());
-    
+
     return entity;
   }
 
@@ -36,7 +36,7 @@ public class CarPersistenceMapper {
         entity.getModel(),
         entity.getVersion(),
         entity.getNumberOfDoors(),
-        entity.getCo2Emission(),
+        //        entity.getCo2Emission(),
         entity.getGrossPrice(),
         entity.getNettPrice(),
         entity.getHorsePower());

@@ -17,7 +17,7 @@ public class CarMapper {
         dto.getModel(),
         dto.getVersion(),
         dto.getNumberOfDoors(),
-        dto.getCo2Emission(),
+        //        dto.getCo2Emission(),
         dto.getGrossPrice(),
         dto.getNettPrice(),
         dto.getHorsePower());
@@ -34,7 +34,7 @@ public class CarMapper {
         car.model(),
         car.version(),
         car.numberOfDoors(),
-        car.co2Emission(),
+        //        car.co2Emission(),
         car.grossPrice(),
         car.nettPrice(),
         car.horsePower());
