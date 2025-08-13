@@ -1,16 +1,15 @@
 package nl.martinbeentjes.leaseacar.domain.service;
 
-import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
 import nl.martinbeentjes.leaseacar.domain.exception.CustomerNotFoundException;
 import nl.martinbeentjes.leaseacar.domain.model.Address;
 import nl.martinbeentjes.leaseacar.domain.model.Customer;
 import nl.martinbeentjes.leaseacar.domain.spi.InMemoryCustomerRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 class CustomerServiceTest {
 
@@ -29,7 +28,8 @@ class CustomerServiceTest {
   @Test
   void shouldCreateCustomer() {
     // Given
-    Customer customer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
 
     // When
     long id = customerService.createCustomer(customer);
@@ -37,7 +37,7 @@ class CustomerServiceTest {
     // Then
     assertThat(id).isEqualTo(1L);
     assertThat(repository.size()).isEqualTo(1);
-    
+
     Optional<Customer> savedCustomer = customerService.retrieveCustomer(id);
     assertThat(savedCustomer).isPresent();
     assertThat(savedCustomer.get().id()).isEqualTo(id);
@@ -48,7 +48,8 @@ class CustomerServiceTest {
   @Test
   void shouldRetrieveCustomerById() {
     // Given
-    Customer customer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
     long id = customerService.createCustomer(customer);
 
     // When
@@ -72,7 +73,8 @@ class CustomerServiceTest {
   @Test
   void shouldDeleteCustomer() {
     // Given
-    Customer customer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
     long id = customerService.createCustomer(customer);
     assertThat(repository.size()).isEqualTo(1);
 
@@ -97,10 +99,12 @@ class CustomerServiceTest {
   @Test
   void shouldUpdateCustomer() {
     // Given
-    Customer originalCustomer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer originalCustomer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
     long id = customerService.createCustomer(originalCustomer);
 
-    Customer updatedCustomer = new Customer(null, "Jane Doe", "jane.doe@example.com", "+31687654321", VALID_ADDRESS);
+    Customer updatedCustomer =
+        new Customer(null, "Jane Doe", "jane.doe@example.com", "+31687654321", VALID_ADDRESS);
 
     // When
     customerService.updateCustomer(updatedCustomer, id);
@@ -117,7 +121,8 @@ class CustomerServiceTest {
   @Test
   void shouldThrowExceptionWhenUpdatingNonExistentCustomer() {
     // Given
-    Customer customer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
 
     // When & Then
     assertThatThrownBy(() -> customerService.updateCustomer(customer, 999L))
@@ -128,13 +133,16 @@ class CustomerServiceTest {
   @Test
   void shouldThrowExceptionWhenUpdatingWithDuplicateEmail() {
     // Given
-    Customer customer1 = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
-    Customer customer2 = new Customer(null, "Jane Smith", "jane.smith@example.com", "+31687654321", VALID_ADDRESS);
-    
+    Customer customer1 =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer2 =
+        new Customer(null, "Jane Smith", "jane.smith@example.com", "+31687654321", VALID_ADDRESS);
+
     long id1 = customerService.createCustomer(customer1);
     long id2 = customerService.createCustomer(customer2);
 
-    Customer updatedCustomer = new Customer(null, "John Updated", "jane.smith@example.com", "+31612345678", VALID_ADDRESS);
+    Customer updatedCustomer =
+        new Customer(null, "John Updated", "jane.smith@example.com", "+31612345678", VALID_ADDRESS);
 
     // When & Then
     assertThatThrownBy(() -> customerService.updateCustomer(updatedCustomer, id1))
@@ -145,10 +153,12 @@ class CustomerServiceTest {
   @Test
   void shouldAllowUpdatingCustomerWithSameEmail() {
     // Given
-    Customer customer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
     long id = customerService.createCustomer(customer);
 
-    Customer updatedCustomer = new Customer(null, "John Updated", "john.doe@example.com", "+31687654321", VALID_ADDRESS);
+    Customer updatedCustomer =
+        new Customer(null, "John Updated", "john.doe@example.com", "+31687654321", VALID_ADDRESS);
 
     // When
     customerService.updateCustomer(updatedCustomer, id);
@@ -164,10 +174,13 @@ class CustomerServiceTest {
   @Test
   void shouldFindAllCustomersWithPagination() {
     // Given
-    Customer customer1 = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
-    Customer customer2 = new Customer(null, "Jane Smith", "jane.smith@example.com", "+31687654321", VALID_ADDRESS);
-    Customer customer3 = new Customer(null, "Bob Johnson", "bob.johnson@example.com", "+31611111111", VALID_ADDRESS);
-    
+    Customer customer1 =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer2 =
+        new Customer(null, "Jane Smith", "jane.smith@example.com", "+31687654321", VALID_ADDRESS);
+    Customer customer3 =
+        new Customer(null, "Bob Johnson", "bob.johnson@example.com", "+31611111111", VALID_ADDRESS);
+
     customerService.createCustomer(customer1);
     customerService.createCustomer(customer2);
     customerService.createCustomer(customer3);
@@ -195,9 +208,12 @@ class CustomerServiceTest {
   @Test
   void shouldCreateMultipleCustomersWithIncrementalIds() {
     // Given
-    Customer customer1 = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
-    Customer customer2 = new Customer(null, "Jane Smith", "jane.smith@example.com", "+31687654321", VALID_ADDRESS);
-    Customer customer3 = new Customer(null, "Bob Johnson", "bob.johnson@example.com", "+31611111111", VALID_ADDRESS);
+    Customer customer1 =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer2 =
+        new Customer(null, "Jane Smith", "jane.smith@example.com", "+31687654321", VALID_ADDRESS);
+    Customer customer3 =
+        new Customer(null, "Bob Johnson", "bob.johnson@example.com", "+31611111111", VALID_ADDRESS);
 
     // When
     long id1 = customerService.createCustomer(customer1);
@@ -214,11 +230,13 @@ class CustomerServiceTest {
   @Test
   void shouldUpdateCustomerAndPreserveId() {
     // Given
-    Customer originalCustomer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer originalCustomer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
     long id = customerService.createCustomer(originalCustomer);
 
     // Create customer with different ID to test that service uses correct ID
-    Customer customerWithWrongId = new Customer(999L, "Jane Doe", "jane.doe@example.com", "+31687654321", VALID_ADDRESS);
+    Customer customerWithWrongId =
+        new Customer(999L, "Jane Doe", "jane.doe@example.com", "+31687654321", VALID_ADDRESS);
 
     // When
     customerService.updateCustomer(customerWithWrongId, id);

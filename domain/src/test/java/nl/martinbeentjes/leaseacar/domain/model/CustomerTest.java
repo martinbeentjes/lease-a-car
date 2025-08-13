@@ -2,6 +2,7 @@ package nl.martinbeentjes.leaseacar.domain.model;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import org.junit.jupiter.api.Test;
 
 class CustomerTest {
@@ -30,7 +31,8 @@ class CustomerTest {
   @Test
   void shouldCreateCustomerWithId() {
     // Given
-    Customer customer = new Customer(1L, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer customer =
+        new Customer(1L, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
 
     // When & Then
     assertThat(customer.id()).isEqualTo(1L);
@@ -39,7 +41,8 @@ class CustomerTest {
   @Test
   void shouldThrowExceptionWhenNameIsNull() {
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, null, "john.doe@example.com", "+31612345678", VALID_ADDRESS))
+    assertThatThrownBy(
+            () -> new Customer(null, null, "john.doe@example.com", "+31612345678", VALID_ADDRESS))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer name cannot be blank");
   }
@@ -47,7 +50,8 @@ class CustomerTest {
   @Test
   void shouldThrowExceptionWhenNameIsBlank() {
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "   ", "john.doe@example.com", "+31612345678", VALID_ADDRESS))
+    assertThatThrownBy(
+            () -> new Customer(null, "   ", "john.doe@example.com", "+31612345678", VALID_ADDRESS))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer name cannot be blank");
   }
@@ -71,7 +75,8 @@ class CustomerTest {
   @Test
   void shouldThrowExceptionWhenPhoneNumberIsNull() {
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", null, VALID_ADDRESS))
+    assertThatThrownBy(
+            () -> new Customer(null, "John Doe", "john.doe@example.com", null, VALID_ADDRESS))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer phone number cannot be blank");
   }
@@ -79,7 +84,8 @@ class CustomerTest {
   @Test
   void shouldThrowExceptionWhenPhoneNumberIsBlank() {
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", "   ", VALID_ADDRESS))
+    assertThatThrownBy(
+            () -> new Customer(null, "John Doe", "john.doe@example.com", "   ", VALID_ADDRESS))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer phone number cannot be blank");
   }
@@ -87,7 +93,8 @@ class CustomerTest {
   @Test
   void shouldThrowExceptionWhenAddressIsNull() {
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", null))
+    assertThatThrownBy(
+            () -> new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", null))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer address cannot be null");
   }
@@ -98,7 +105,10 @@ class CustomerTest {
     Address invalidAddress = new Address("Test Street", "1234AB", "Test City", 0);
 
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
+    assertThatThrownBy(
+            () ->
+                new Customer(
+                    null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer house number must be > 0");
   }
@@ -109,7 +119,10 @@ class CustomerTest {
     Address invalidAddress = new Address("Test Street", "1234AB", "Test City", -1);
 
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
+    assertThatThrownBy(
+            () ->
+                new Customer(
+                    null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer house number must be > 0");
   }
@@ -120,7 +133,10 @@ class CustomerTest {
     Address invalidAddress = new Address("Test Street", null, "Test City", 123);
 
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
+    assertThatThrownBy(
+            () ->
+                new Customer(
+                    null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer postal code cannot be blank");
   }
@@ -131,7 +147,10 @@ class CustomerTest {
     Address invalidAddress = new Address("Test Street", "   ", "Test City", 123);
 
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
+    assertThatThrownBy(
+            () ->
+                new Customer(
+                    null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer postal code cannot be blank");
   }
@@ -142,7 +161,10 @@ class CustomerTest {
     Address invalidAddress = new Address("Test Street", "1234AB", null, 123);
 
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
+    assertThatThrownBy(
+            () ->
+                new Customer(
+                    null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer city cannot be blank");
   }
@@ -153,7 +175,10 @@ class CustomerTest {
     Address invalidAddress = new Address("Test Street", "1234AB", "   ", 123);
 
     // When & Then
-    assertThatThrownBy(() -> new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
+    assertThatThrownBy(
+            () ->
+                new Customer(
+                    null, "John Doe", "john.doe@example.com", "+31612345678", invalidAddress))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("Customer city cannot be blank");
   }
@@ -161,7 +186,8 @@ class CustomerTest {
   @Test
   void shouldCreateNewCustomerWithId() {
     // Given
-    Customer originalCustomer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
+    Customer originalCustomer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", VALID_ADDRESS);
     long newId = 42L;
 
     // When
@@ -173,7 +199,7 @@ class CustomerTest {
     assertThat(customerWithId.email()).isEqualTo(originalCustomer.email());
     assertThat(customerWithId.phoneNumber()).isEqualTo(originalCustomer.phoneNumber());
     assertThat(customerWithId.address()).isEqualTo(originalCustomer.address());
-    
+
     // Original customer should remain unchanged
     assertThat(originalCustomer.id()).isNull();
   }
@@ -184,7 +210,8 @@ class CustomerTest {
     Address addressWithAddition = new Address("Test Street", "1234AB", "Test City", 123, "A");
 
     // When
-    Customer customer = new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", addressWithAddition);
+    Customer customer =
+        new Customer(null, "John Doe", "john.doe@example.com", "+31612345678", addressWithAddition);
 
     // Then
     assertThat(customer.address().houseNumberAddition()).isEqualTo("A");

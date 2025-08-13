@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
-
 import nl.martinbeentjes.leaseacar.domain.model.Customer;
 
 public class InMemoryCustomerRepository implements CustomerRepository {
@@ -51,10 +50,7 @@ public class InMemoryCustomerRepository implements CustomerRepository {
 
   @Override
   public Iterable<Customer> findAll(int offset, int limit) {
-    return customers.values().stream()
-        .skip(offset)
-        .limit(limit)
-        .collect(Collectors.toList());
+    return customers.values().stream().skip(offset).limit(limit).collect(Collectors.toList());
   }
 
   // Helper methods for testing
