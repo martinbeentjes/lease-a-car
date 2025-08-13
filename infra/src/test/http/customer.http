@@ -1,0 +1,29 @@
+POST http://localhost:8080/v1/customer/create
+Content-Type: application/json
+Authorization: Bearer eyJraWQiOiJrZXktMSIsImFsZyI6IlJTMjU2In0.eyJpc3MiOiJodHRwczovL2lkcC5sZWFzZWFjYXIuY29tIiwic3ViIjoidXNlcjEyMyIsImlhdCI6MTc1NTA3NTEwMSwiZXhwIjoxNzU1MDc4NzAxLCJlbWFpbCI6ImJyb2tlckBsZWFzZWFjYXIuY29tIiwicm9sZXMiOlsiUk9MRV9VU0VSIiwiUk9MRV9CUk9LRVIiXSwiYXVkIjpbIm15LWJhY2tlbmQtY2xpZW50LWlkIl19.sSkTA612SWug-eI7mLkx1W9rh-UlPNCwW64WJPGuFxHCYsH2_E1bNYAnh62_MD15yk-Nwh2xmhT2qMkcq5AJhWOcMTiE17_G-sCJ26lHmPwTpfI-OU2Y4hv7vQcDTZvZG2QE9aENgn9h1OtlERJUydqOmDDDUU0XqB2IUjtN-JOeNC3BdpADCvq0ty6t_tiLVUrxb9wbQaeoi__eYn6l7sFQWkox1sjN8SHMeNZVIbHEbciYbAo_rDsf6uRgsLrE7cxVV7EWYX38wXGLwUW-k1fE9h9e-msrfCsAYRikf3VpzRK7ioOo6BQ-9AXdVqL_TPJsq-C6qdDxg7F8knIT9Q
+
+{
+  "name": "Martin Beentjesss",
+  "city": "Heemskerk",
+  "email": "martin.beentjes@gmail.com",
+  "houseNumber": 18,
+  "phoneNumber": "0615282999",
+  "postalCode": "1962GJ",
+  "street": "Ingen Houszstraat"
+}
+
+
+### Correct JWT
+POST http://localhost:8080/v1/customer/create
+Content-Type: application/json
+Authorization: Bearer eyJraWQiOiJrZXktMSIsInR5cCI6IkpXVCIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJ1c2VyMTIzIiwiYXVkIjoibXktYmFja2VuZC1jbGllbnQtaWQiLCJyb2xlcyI6WyJST0xFX1VTRVIiLCJST0xFX0JST0tFUiJdLCJpc3MiOiJodHRwczovL2lkcC5sZWFzZWFjYXIuY29tIiwiZXhwIjoxNzU1MDMwNjQ0LCJpYXQiOjE3NTUwMjcwNDQsImVtYWlsIjoiYnJva2VyQGxlYXNlYWNhci5jb20ifQ.Z4QdinPUBM_7TxIG2a6Ja8Ul8OuaffQp5dScbw-ndp7uQmo6QSbHYRFVVAb2jS4PjCbXzYR1C-skbhZ_vsxbRCDKephiNdPvAq9dPWU1FhbEvG-ZfgNEAbW2auhDU_mDToIbqZ4WZslw_tEmjK908j2rAx9XEUukf4Ds9_1VgNpGs-DkkTdLaiKIPvtpqkkyctrwMIy_h36O_1m9-xl72z1Zykxjuq8mZbySYoo5eS7gfbJxhhoUd5m77hWBi6AXvNs8onDpnXC53xhc_G_u8k6YNESfpuid5HPTSCLooTVmIotrc3RNbtFH9eA5Ople5WYfFBpAjmKFifEy7OtkBA
+
+{
+"name": "Martin Beentjes",
+"city": "Heemskerk",
+"email": "martin.beentjes@gmail.com",
+"houseNumber": 18,
+"phoneNumber": "0615282999",
+"postalCode": "1962GJ",
+"street": "Ingen Houszstraat"
+}
