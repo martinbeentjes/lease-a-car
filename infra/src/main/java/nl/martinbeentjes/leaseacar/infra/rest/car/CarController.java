@@ -1,0 +1,9 @@
+package nl.martinbeentjes.leaseacar.infra.rest.car;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/v1/cars")
+public class CarController {
+}

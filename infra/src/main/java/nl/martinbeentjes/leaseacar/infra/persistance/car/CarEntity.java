@@ -32,6 +32,14 @@ public class CarEntity {
   @Min(1)
   private int horsePower;
 
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
+
   public String getMake() {
     return make;
   }
