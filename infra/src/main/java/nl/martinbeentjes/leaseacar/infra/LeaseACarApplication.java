@@ -6,7 +6,10 @@ import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
-
+import nl.martinbeentjes.leaseacar.domain.DomainService;
+import nl.martinbeentjes.leaseacar.infra.persistance.car.CarEntity;
+import nl.martinbeentjes.leaseacar.infra.persistance.car.CarJpaRepository;
+import nl.martinbeentjes.leaseacar.infra.security.JwtAuthenticationFilter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -17,11 +20,6 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.ClassPathResource;
-
-import nl.martinbeentjes.leaseacar.domain.DomainService;
-import nl.martinbeentjes.leaseacar.infra.persistance.car.CarEntity;
-import nl.martinbeentjes.leaseacar.infra.persistance.car.CarJpaRepository;
-import nl.martinbeentjes.leaseacar.infra.security.JwtAuthenticationFilter;
 
 @SpringBootApplication
 @ComponentScan(

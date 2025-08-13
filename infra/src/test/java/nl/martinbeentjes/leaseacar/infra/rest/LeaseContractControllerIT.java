@@ -1,8 +1,23 @@
 package nl.martinbeentjes.leaseacar.infra.rest;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
+import nl.martinbeentjes.leaseacar.infra.persistance.car.CarEntity;
+import nl.martinbeentjes.leaseacar.infra.persistance.car.CarJpaRepository;
+import nl.martinbeentjes.leaseacar.infra.persistance.customer.CustomerJpaRepository;
+import nl.martinbeentjes.leaseacar.infra.persistance.leasecontract.LeaseContractJpaRepository;
+import nl.martinbeentjes.leaseacar.infra.rest.car.CarDto;
+import nl.martinbeentjes.leaseacar.infra.rest.customer.CustomerDto;
+import nl.martinbeentjes.leaseacar.infra.rest.leasecontract.CreateLeaseContractRequestDto;
+import nl.martinbeentjes.leaseacar.infra.rest.leasecontract.LeaseContractResponseDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,24 +28,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import org.testcontainers.junit.jupiter.Testcontainers;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import nl.martinbeentjes.leaseacar.infra.persistance.car.CarEntity;
-import nl.martinbeentjes.leaseacar.infra.persistance.car.CarJpaRepository;
-import nl.martinbeentjes.leaseacar.infra.persistance.customer.CustomerJpaRepository;
-import nl.martinbeentjes.leaseacar.infra.persistance.leasecontract.LeaseContractJpaRepository;
-import nl.martinbeentjes.leaseacar.infra.rest.car.CarDto;
-import nl.martinbeentjes.leaseacar.infra.rest.customer.CustomerDto;
-import nl.martinbeentjes.leaseacar.infra.rest.leasecontract.CreateLeaseContractRequestDto;
-import nl.martinbeentjes.leaseacar.infra.rest.leasecontract.LeaseContractResponseDto;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
@@ -68,9 +66,7 @@ class LeaseContractControllerIT {
     String customerResponse =
         mockMvc
             .perform(
-                post("/v1/customers")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(customerJson))
+                post("/v1/customers").contentType(MediaType.APPLICATION_JSON).content(customerJson))
             .andExpect(status().isCreated())
             .andReturn()
             .getResponse()
@@ -92,15 +88,16 @@ class LeaseContractControllerIT {
     carEntity = carJpaRepository.save(carEntity);
 
     // Create CarDto with the saved car's ID
-    testCar = new CarDto(
-        carEntity.getId(),
-        carEntity.getMake(),
-        carEntity.getModel(),
-        carEntity.getVersion(),
-        carEntity.getNumberOfDoors(),
-        carEntity.getGrossPrice(),
-        carEntity.getNettPrice(),
-        carEntity.getHorsePower());
+    testCar =
+        new CarDto(
+            carEntity.getId(),
+            carEntity.getMake(),
+            carEntity.getModel(),
+            carEntity.getVersion(),
+            carEntity.getNumberOfDoors(),
+            carEntity.getGrossPrice(),
+            carEntity.getNettPrice(),
+            carEntity.getHorsePower());
   }
 
   @Test

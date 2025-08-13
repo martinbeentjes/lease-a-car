@@ -33,6 +33,10 @@ public class CustomerPersistenceMapper {
         entity.getName(),
         entity.getEmail(),
         entity.getPhoneNumber(),
-        new Address(entity.getAddress(), entity.getPostalCode(), entity.getCity(), entity.getHouseNumber()));
+        new Address(
+            entity.getAddress(),
+            entity.getPostalCode(),
+            entity.getCity(),
+            entity.getHouseNumber()));
   }
 }

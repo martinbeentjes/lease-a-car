@@ -1,5 +1,7 @@
 package nl.martinbeentjes.leaseacar.infra.rest.customer;
 
+import nl.martinbeentjes.leaseacar.domain.model.Customer;
+import nl.martinbeentjes.leaseacar.domain.service.CustomerService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -10,9 +12,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
-
-import nl.martinbeentjes.leaseacar.domain.model.Customer;
-import nl.martinbeentjes.leaseacar.domain.service.CustomerService;
 
 @RestController
 @RequestMapping("/v1/customers")
