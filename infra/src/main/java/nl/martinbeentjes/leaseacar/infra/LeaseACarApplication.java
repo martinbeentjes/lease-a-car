@@ -12,8 +12,7 @@ import org.springframework.context.annotation.FilterType;
 @ComponentScan(
     basePackages = {"nl.martinbeentjes.leaseacar"},
     includeFilters =
-        @ComponentScan.Filter(value = DomainService.class, type = FilterType.ANNOTATION)
-    )
+        @ComponentScan.Filter(value = DomainService.class, type = FilterType.ANNOTATION))
 public class LeaseACarApplication {
 
   @Bean
