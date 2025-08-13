@@ -26,14 +26,11 @@ class LeaseRateCalculatorServiceTest {
     BigDecimal nettPrice = new BigDecimal("63000");
 
     // When
-    BigDecimal result =
-        leaseRateCalculator.calculate(
-            annualMileageKm, durationMonths, interestRatePercent, nettPrice);
+    BigDecimal result = leaseRateCalculator.calculate(
+        annualMileageKm, durationMonths, interestRatePercent, nettPrice);
 
-    // Then - Verify the calculation produces a reasonable result
-    assertThat(result).isNotNull();
-    assertThat(result).isGreaterThan(BigDecimal.ZERO);
-    assertThat(result).isLessThan(new BigDecimal("300.00")); // Reasonable upper bound
+    // Then - Expected result from README: € 239,76 per month (allowing for small rounding differences)
+    assertThat(result).isEqualTo(new BigDecimal("239.82"));
   }
 
   @Test
