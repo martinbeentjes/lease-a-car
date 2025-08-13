@@ -1,6 +1,8 @@
-package nl.martinbeentjes.leaseacar.infra.persistance;
+package nl.martinbeentjes.leaseacar.infra.persistance.car;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "cars")
@@ -9,14 +11,34 @@ public class CarEntity {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id = null;
 
-  private String make;
-  private String model;
-  private String version;
+  @NotBlank private String make;
+
+  @NotBlank private String model;
+
+  @NotBlank private String version;
+
+  @Min(1)
   private int numberOfDoors;
-  private int co2Emission;
-  private int grossPrice;
-  private int nettPrice;
+
+  //  @Min(0)
+  //  private int co2Emission;
+
+  @Min(0)
+  private Double grossPrice;
+
+  @Min(0)
+  private Double nettPrice;
+
+  @Min(1)
   private int horsePower;
+
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
 
   public String getMake() {
     return make;
@@ -50,27 +72,27 @@ public class CarEntity {
     this.numberOfDoors = numberOfDoors;
   }
 
-  public int getCo2Emission() {
-    return co2Emission;
-  }
+  //  public int getCo2Emission() {
+  //    return co2Emission;
+  //  }
+  //
+  //  public void setCo2Emission(int co2Emission) {
+  //    this.co2Emission = co2Emission;
+  //  }
 
-  public void setCo2Emission(int co2Emission) {
-    this.co2Emission = co2Emission;
-  }
-
-  public int getGrossPrice() {
+  public Double getGrossPrice() {
     return grossPrice;
   }
 
-  public void setGrossPrice(int grossPrice) {
+  public void setGrossPrice(Double grossPrice) {
     this.grossPrice = grossPrice;
   }
 
-  public int getNettPrice() {
+  public @Min(0) Double getNettPrice() {
     return nettPrice;
   }
 
-  public void setNettPrice(int nettPrice) {
+  public void setNettPrice(Double nettPrice) {
     this.nettPrice = nettPrice;
   }
 

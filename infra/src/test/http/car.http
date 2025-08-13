@@ -1,0 +1,40 @@
+### Get all cars (paginated)
+GET http://localhost:8080/v1/cars?page=0&size=10
+Accept: application/json
+
+### Get car by ID
+GET http://localhost:8080/v1/cars/1
+Accept: application/json
+
+### Create a new car
+POST http://localhost:8080/v1/cars
+Content-Type: application/json
+Accept: application/json
+
+{
+  "make": "BMW",
+  "model": "X5",
+  "version": "xDrive40i",
+  "numberOfDoors": 5,
+  "grossPrice": 85000.00,
+  "nettPrice": 75000.00,
+  "horsePower": 340
+}
+
+### Update an existing car
+PUT http://localhost:8080/v1/cars/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "make": "BMW",
+  "model": "X5",
+  "version": "xDrive40i M Sport",
+  "numberOfDoors": 5,
+  "grossPrice": 87000.00,
+  "nettPrice": 77000.00,
+  "horsePower": 340
+}
+
+### Delete a car
+DELETE http://localhost:8080/v1/cars/1

@@ -1,4 +1,4 @@
-package nl.martinbeentjes.leaseacar.infra.rest;
+package nl.martinbeentjes.leaseacar.infra.rest.customer;
 
 import nl.martinbeentjes.leaseacar.domain.model.Address;
 import nl.martinbeentjes.leaseacar.domain.model.Customer;

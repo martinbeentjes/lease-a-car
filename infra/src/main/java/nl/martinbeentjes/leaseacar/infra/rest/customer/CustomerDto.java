@@ -1,4 +1,4 @@
-package nl.martinbeentjes.leaseacar.infra.rest;
+package nl.martinbeentjes.leaseacar.infra.rest.customer;
 
 public class CustomerDto {
   private Long id;
