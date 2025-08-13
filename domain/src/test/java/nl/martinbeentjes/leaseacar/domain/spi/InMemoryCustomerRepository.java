@@ -10,7 +10,6 @@ import nl.martinbeentjes.leaseacar.domain.model.Customer;
 
 public class InMemoryCustomerRepository implements CustomerRepository {
   private final Map<Long, Customer> customers = new HashMap<>();
-  private final Map<String, Long> emailToIdMap = new HashMap<>();
   private final AtomicLong idGenerator = new AtomicLong(1);
 
   @Override
@@ -18,32 +17,17 @@ public class InMemoryCustomerRepository implements CustomerRepository {
     long id = idGenerator.getAndIncrement();
     Customer customerWithId = customer.withId(id);
     customers.put(id, customerWithId);
-    emailToIdMap.put(customer.email(), id);
     return id;
   }
 
   @Override
   public boolean deleteCustomer(long id) {
-    Customer customer = customers.remove(id);
-    if (customer != null) {
-      emailToIdMap.remove(customer.email());
-      return true;
-    }
-    return false;
+    return customers.remove(id) != null;
   }
 
   @Override
   public void updateCustomer(Customer customer) {
-    long id = customer.id();
-    Customer existingCustomer = customers.get(id);
-    if (existingCustomer != null) {
-      // Remove old email mapping if email changed
-      if (!existingCustomer.email().equals(customer.email())) {
-        emailToIdMap.remove(existingCustomer.email());
-        emailToIdMap.put(customer.email(), id);
-      }
-    }
-    customers.put(id, customer);
+    customers.put(customer.id(), customer);
   }
 
   @Override
@@ -53,11 +37,9 @@ public class InMemoryCustomerRepository implements CustomerRepository {
 
   @Override
   public Optional<Customer> findByEmail(String email) {
-    Long id = emailToIdMap.get(email);
-    if (id != null) {
-      return Optional.ofNullable(customers.get(id));
-    }
-    return Optional.empty();
+    return customers.values().stream()
+        .filter(customer -> customer.email().equals(email))
+        .findFirst();
   }
 
   @Override
@@ -78,7 +60,6 @@ public class InMemoryCustomerRepository implements CustomerRepository {
   // Helper methods for testing
   public void clear() {
     customers.clear();
-    emailToIdMap.clear();
     idGenerator.set(1);
   }
 
