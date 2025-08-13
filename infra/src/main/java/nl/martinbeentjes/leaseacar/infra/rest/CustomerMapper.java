@@ -1,5 +1,6 @@
 package nl.martinbeentjes.leaseacar.infra.rest;
 
+import nl.martinbeentjes.leaseacar.domain.model.Address;
 import nl.martinbeentjes.leaseacar.domain.model.Customer;
 import org.springframework.stereotype.Component;
 
@@ -16,10 +17,11 @@ public class CustomerMapper {
         dto.getName(),
         dto.getEmail(),
         dto.getPhoneNumber(),
-        dto.getStreet(), // Map street to address in domain
-        dto.getHouseNumber(),
-        dto.getPostalCode(),
-        dto.getCity());
+        new Address(
+            dto.getStreet(), // Map street to address in domain
+            dto.getPostalCode(),
+            dto.getCity(),
+            dto.getHouseNumber()));
   }
 
   public CustomerDto toDto(Customer customer) {
@@ -30,10 +32,10 @@ public class CustomerMapper {
     return new CustomerDto(
         customer.id(),
         customer.name(),
-        customer.address(), // Map address to street in DTO
-        customer.houseNumber(),
-        customer.postalCode(),
-        customer.city(),
+        customer.address().street(), // Map address to street in DTO
+        customer.address().houseNumber(),
+        customer.address().postalCode(),
+        customer.address().city(),
         customer.email(),
         customer.phoneNumber());
   }
