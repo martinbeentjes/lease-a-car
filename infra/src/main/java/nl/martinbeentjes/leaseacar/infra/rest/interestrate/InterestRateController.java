@@ -70,7 +70,7 @@ public class InterestRateController {
   }
 
   @PostMapping
-  ResponseEntity<InterestRateDto> createInterestRate(@RequestBody InterestRateDto interestRateDto) {
+  ResponseEntity<InterestRateDto> createInterestRate(@RequestBody @Valid InterestRateDto interestRateDto) {
     InterestRate interestRate = interestRateMapper.toDomain(interestRateDto);
     InterestRate createdInterestRate = createInterestRateUseCase.createInterestRate(interestRate);
     return ResponseEntity.status(HttpStatus.CREATED)
