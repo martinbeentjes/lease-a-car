@@ -1,7 +1,7 @@
 package nl.martinbeentjes.leaseacar.infra.rest.leaserate;
 
 import jakarta.validation.Valid;
-import nl.martinbeentjes.leaseacar.domain.api.CalculateLeaseRateUseCase;
+import nl.martinbeentjes.leaseacar.domain.service.LeaseRateService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,12 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/v1/lease-rates")
 public class LeaseRateController {
 
-  private final CalculateLeaseRateUseCase calculateLeaseRateUseCase;
+  private final LeaseRateService leaseRateService;
   private final LeaseRateMapper leaseRateMapper;
 
-  public LeaseRateController(
-      CalculateLeaseRateUseCase calculateLeaseRateUseCase, LeaseRateMapper leaseRateMapper) {
-    this.calculateLeaseRateUseCase = calculateLeaseRateUseCase;
+  public LeaseRateController(LeaseRateService leaseRateService, LeaseRateMapper leaseRateMapper) {
+    this.leaseRateService = leaseRateService;
     this.leaseRateMapper = leaseRateMapper;
   }
 
@@ -33,7 +32,7 @@ public class LeaseRateController {
       @Valid @RequestBody LeaseRateCalculationRequestDto request) {
 
     var domainRequest = leaseRateMapper.toDomain(request);
-    var result = calculateLeaseRateUseCase.calculateLeaseRate(domainRequest);
+    var result = leaseRateService.calculateLeaseRate(domainRequest);
     var response = leaseRateMapper.toDto(result);
 
     return ResponseEntity.ok(response);

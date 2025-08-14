@@ -19,6 +19,8 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
+//@org.springframework.context.annotation.Import(TestcontainersConfiguration.class)
+@org.springframework.transaction.annotation.Transactional
 class LeaseRateControllerIT {
 
   @Autowired private MockMvc mockMvc;
