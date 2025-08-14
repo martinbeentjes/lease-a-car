@@ -10,6 +10,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedAttributeNode;
+import jakarta.persistence.NamedEntityGraph;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -19,6 +21,9 @@ import nl.martinbeentjes.leaseacar.infra.persistance.customer.CustomerEntity;
 /** JPA entity for lease contracts. */
 @Entity
 @Table(name = "lease_contracts")
+@NamedEntityGraph(
+    name = "LeaseContract.withCustomerAndCar",
+    attributeNodes = {@NamedAttributeNode("customer"), @NamedAttributeNode("car")})
 public class LeaseContractEntity {
 
   @Id
