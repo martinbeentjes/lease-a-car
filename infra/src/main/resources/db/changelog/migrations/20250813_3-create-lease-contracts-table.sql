@@ -3,7 +3,7 @@
 
 create table lease_contracts
 (
-    id                      bigint GENERATED ALWAYS AS IDENTITY,
+    id                      bigint GENERATED ALWAYS AS IDENTITY primary key,
     customer_id             bigint not null,
     car_id                  bigint not null,
     annual_mileage_km       bigint not null,
