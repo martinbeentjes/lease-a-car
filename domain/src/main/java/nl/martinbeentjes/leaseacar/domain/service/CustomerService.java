@@ -13,9 +13,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Domain service for customer operations. The service implements the CRUD use cases described by the interfaces.
- *
- *
+ * Domain service for customer operations. The service implements the CRUD use cases described by
+ * the interfaces.
  */
 @DomainService
 public class CustomerService

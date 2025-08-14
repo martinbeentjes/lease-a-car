@@ -3,15 +3,14 @@ package nl.martinbeentjes.leaseacar.domain.spi;
 import java.util.Optional;
 import nl.martinbeentjes.leaseacar.domain.model.Customer;
 
-/**
- * Repository interface for customer persistence operations.
- */
+/** Repository interface for customer persistence operations. */
 public interface CustomerRepository {
 
   /**
    * Creates a new customer in the repository.
    *
-   * @param customer the customer to be created, must include valid name, email, phone number, and address
+   * @param customer the customer to be created, must include valid name, email, phone number, and
+   *     address
    * @return the unique ID of the newly created customer
    */
   Long createCustomer(Customer customer);
@@ -27,8 +26,8 @@ public interface CustomerRepository {
   /**
    * Updates an existing customer in the repository.
    *
-   * @param customer the updated customer details, must include a valid name, email, phone number, address,
-   *                 and match the existing customer's ID for successful updating
+   * @param customer the updated customer details, must include a valid name, email, phone number,
+   *     address, and match the existing customer's ID for successful updating
    */
   void updateCustomer(Customer customer);
 
@@ -36,15 +35,18 @@ public interface CustomerRepository {
    * Finds a customer by their unique ID.
    *
    * @param id the unique identifier of the customer to be retrieved
-   * @return an Optional containing the customer if found, or an empty Optional if no customer exists with the given ID
+   * @return an Optional containing the customer if found, or an empty Optional if no customer
+   *     exists with the given ID
    */
   Optional<Customer> findById(long id);
 
   /**
    * Finds a customer by their email address.
    *
-   * @param email the email address of the customer to be retrieved, must be a non-null and non-blank string
-   * @return an Optional containing the customer if found, or an empty Optional if no customer exists with the given email
+   * @param email the email address of the customer to be retrieved, must be a non-null and
+   *     non-blank string
+   * @return an Optional containing the customer if found, or an empty Optional if no customer
+   *     exists with the given email
    */
   Optional<Customer> findByEmail(String email);
 
@@ -52,7 +54,8 @@ public interface CustomerRepository {
    * Finds all customers that are located in the specified city.
    *
    * @param city the name of the city to filter customers by, must be non-null and non-blank
-   * @return an iterable collection of customers located in the specified city, may be empty if no customers are found
+   * @return an iterable collection of customers located in the specified city, may be empty if no
+   *     customers are found
    */
   Iterable<Customer> findByCity(String city);
 

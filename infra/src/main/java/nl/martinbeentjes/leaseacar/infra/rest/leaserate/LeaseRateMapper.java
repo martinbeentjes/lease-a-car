@@ -1,31 +1,37 @@
 package nl.martinbeentjes.leaseacar.infra.rest.leaserate;
 
 import java.math.BigDecimal;
+
+import org.springframework.stereotype.Component;
+
+import nl.martinbeentjes.leaseacar.domain.api.interestrate.GetInterestRateUseCase;
 import nl.martinbeentjes.leaseacar.domain.model.LeaseRateCalculationRequest;
 import nl.martinbeentjes.leaseacar.domain.model.LeaseRateCalculationResult;
 import nl.martinbeentjes.leaseacar.infra.rest.car.CarMapper;
-import org.springframework.stereotype.Component;
 
 /** Mapper for converting between lease rate DTOs and domain models. */
 @Component
 public class LeaseRateMapper {
 
   private final CarMapper carMapper;
+  private final GetInterestRateUseCase getInterestRateUseCase;
 
-  public LeaseRateMapper(CarMapper carMapper) {
+  public LeaseRateMapper(CarMapper carMapper, GetInterestRateUseCase getInterestRateUseCase) {
     this.carMapper = carMapper;
+    this.getInterestRateUseCase = getInterestRateUseCase;
   }
 
   /**
-   * Converts a domain request to a DTO request. Note: This method adds a default interest rate
-   * since the DTO doesn't include it.
+   * Converts a domain request to a DTO request. Uses the current interest rate from the database.
    */
   public LeaseRateCalculationRequest toDomain(LeaseRateCalculationRequestDto dto) {
-    // Use a default interest rate of 4.5% as per the README example
-    BigDecimal defaultInterestRate = new BigDecimal("4.5");
+    // Get the current interest rate from the database
+    BigDecimal currentInterestRate = getInterestRateUseCase.getCurrentInterestRate()
+        .map(ir -> ir.ratePercent())
+        .orElse(new BigDecimal("4.5")); // Fallback to 4.5% if no rate is configured
 
     return new LeaseRateCalculationRequest(
-        dto.carId(), dto.annualMileageKm(), dto.durationMonths(), defaultInterestRate);
+        dto.carId(), dto.annualMileageKm(), dto.durationMonths(), currentInterestRate);
   }
 
   /** Converts a domain result to a DTO response. */
