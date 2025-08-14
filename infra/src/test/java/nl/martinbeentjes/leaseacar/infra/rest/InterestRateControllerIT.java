@@ -16,7 +16,8 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-@org.springframework.context.annotation.Import(nl.martinbeentjes.leaseacar.infra.TestcontainersConfiguration.class)
+@org.springframework.context.annotation.Import(
+    nl.martinbeentjes.leaseacar.infra.TestcontainersConfiguration.class)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
 @Transactional
