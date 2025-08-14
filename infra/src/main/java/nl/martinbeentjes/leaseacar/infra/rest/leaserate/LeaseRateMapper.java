@@ -1,13 +1,11 @@
 package nl.martinbeentjes.leaseacar.infra.rest.leaserate;
 
 import java.math.BigDecimal;
-
-import org.springframework.stereotype.Component;
-
 import nl.martinbeentjes.leaseacar.domain.api.interestrate.GetInterestRateUseCase;
 import nl.martinbeentjes.leaseacar.domain.model.LeaseRateCalculationRequest;
 import nl.martinbeentjes.leaseacar.domain.model.LeaseRateCalculationResult;
 import nl.martinbeentjes.leaseacar.infra.rest.car.CarMapper;
+import org.springframework.stereotype.Component;
 
 /** Mapper for converting between lease rate DTOs and domain models. */
 @Component
@@ -26,9 +24,11 @@ public class LeaseRateMapper {
    */
   public LeaseRateCalculationRequest toDomain(LeaseRateCalculationRequestDto dto) {
     // Get the current interest rate from the database
-    BigDecimal currentInterestRate = getInterestRateUseCase.getCurrentInterestRate()
-        .map(ir -> ir.ratePercent())
-        .orElse(new BigDecimal("4.5")); // Fallback to 4.5% if no rate is configured
+    BigDecimal currentInterestRate =
+        getInterestRateUseCase
+            .getCurrentInterestRate()
+            .map(ir -> ir.ratePercent())
+            .orElse(new BigDecimal("4.5")); // Fallback to 4.5% if no rate is configured
 
     return new LeaseRateCalculationRequest(
         dto.carId(), dto.annualMileageKm(), dto.durationMonths(), currentInterestRate);
