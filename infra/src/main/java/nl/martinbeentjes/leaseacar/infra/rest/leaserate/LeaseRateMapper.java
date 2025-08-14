@@ -28,7 +28,7 @@ public class LeaseRateMapper {
         getInterestRateUseCase
             .getCurrentInterestRate()
             .map(ir -> ir.ratePercent())
-            .orElse(new BigDecimal("4.5")); // Fallback to 4.5% if no rate is configured
+            .orElse(fallbackInterestRate); // Fallback to configured value if no rate is configured
 
     return new LeaseRateCalculationRequest(
         dto.carId(), dto.annualMileageKm(), dto.durationMonths(), currentInterestRate);
