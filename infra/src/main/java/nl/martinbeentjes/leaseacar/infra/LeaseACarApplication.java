@@ -21,6 +21,10 @@ import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.ClassPathResource;
 
+/**
+ * The bootstrapping class to run the Lease-a-Car application. We add a component scan to include the domain services.
+ * By using a customer annotation we strip out any Spring Boot infra code from the domain package.
+ */
 @SpringBootApplication
 @ComponentScan(
     basePackages = {"nl.martinbeentjes.leaseacar"},
@@ -45,6 +49,11 @@ public class LeaseACarApplication {
     SpringApplication.run(LeaseACarApplication.class, args);
   }
 
+  /**
+   * Loads test data into the database. This is not efficient, we might want to improve this by adding an initial migration
+   * that loads the data
+   * @return
+   */
   @Bean
   @Profile("!test")
   public CommandLineRunner loadTestData() {
