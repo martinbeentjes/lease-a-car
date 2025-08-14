@@ -55,6 +55,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     logger.info("Processing JWT authentication");
 
+    // Skip JWT processing if there's already an authenticated user (e.g., from @WithMockUser)
+    if (SecurityContextHolder.getContext().getAuthentication() != null
+        && SecurityContextHolder.getContext().getAuthentication().isAuthenticated()) {
+      logger.info("User already authenticated, skipping JWT processing");
+      filterChain.doFilter(request, response);
+      return;
+    }
+
     // Skip JWT processing if public key is not available
     if (publicKey == null) {
       filterChain.doFilter(request, response);

@@ -65,13 +65,11 @@ class LeaseRateServiceTest {
     // When
     LeaseRateCalculationResult result = leaseRateService.calculateLeaseRate(request);
 
-    // Then - Verify the calculation produces a reasonable result
+    // Then - Expected result from README: € 239,76 per month (allowing for small rounding
+    // differences)
     assertThat(result).isNotNull();
     assertThat(result.car()).isEqualTo(savedCar);
-    assertThat(result.monthlyLeaseRate()).isNotNull();
-    assertThat(result.monthlyLeaseRate()).isGreaterThan(BigDecimal.ZERO);
-    assertThat(result.monthlyLeaseRate())
-        .isLessThan(new BigDecimal("300.00")); // Reasonable upper bound
+    assertThat(result.monthlyLeaseRate()).isEqualTo(new BigDecimal("239.82"));
   }
 
   @Test

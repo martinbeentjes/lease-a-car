@@ -28,8 +28,12 @@ public class WebSecurityConfiguration {
                     .permitAll()
                     .requestMatchers("/v1/customers/**")
                     .hasRole("BROKER")
-                    .requestMatchers("/v1/car/**")
+                    .requestMatchers("/v1/cars/**")
                     .hasRole("LEASE_AGENT")
+                    .requestMatchers("/v1/lease-contracts/**")
+                    .hasRole("BROKER")
+                    .requestMatchers("/v1/lease-rates/**")
+                    .hasRole("BROKER")
                     .anyRequest()
                     .authenticated())
         .build();

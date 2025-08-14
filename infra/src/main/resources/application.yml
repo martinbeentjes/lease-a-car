@@ -4,8 +4,7 @@ spring:
   main:
     banner-mode: off
   liquibase:
-    change-log: db/changelog/db.changelog-master.xml
-
+    change-log: classpath:db/changelog/db.changelog-master.xml
 
   datasource:
     url: jdbc:postgresql://postgres:5432/leaseacar

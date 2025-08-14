@@ -29,10 +29,14 @@ public class CustomerPersistenceMapper {
     }
 
     return new Customer(
-        entity.id,
-        entity.name,
-        entity.email,
-        entity.phoneNumber,
-        new Address(entity.address, entity.postalCode, entity.city, entity.houseNumber));
+        entity.getId(),
+        entity.getName(),
+        entity.getEmail(),
+        entity.getPhoneNumber(),
+        new Address(
+            entity.getAddress(),
+            entity.getPostalCode(),
+            entity.getCity(),
+            entity.getHouseNumber()));
   }
 }

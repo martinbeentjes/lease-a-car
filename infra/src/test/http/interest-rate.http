@@ -1,0 +1,40 @@
+### Get all interest rates
+GET http://localhost:8080/v1/interest-rates
+Authorization: Bearer {{broker-token}}
+
+### Get interest rate by ID
+GET http://localhost:8080/v1/interest-rates/1
+Authorization: Bearer {{broker-token}}
+
+### Get current interest rate
+GET http://localhost:8080/v1/interest-rates/current
+Authorization: Bearer {{broker-token}}
+
+### Get interest rate by date
+GET http://localhost:8080/v1/interest-rates/by-date?date=2024-01-15
+Authorization: Bearer {{broker-token}}
+
+### Create new interest rate
+POST http://localhost:8080/v1/interest-rates
+Authorization: Bearer {{broker-token}}
+Content-Type: application/json
+
+{
+  "ratePercent": 4.5,
+  "startDate": "2024-01-01"
+}
+
+### Update interest rate
+PUT http://localhost:8080/v1/interest-rates/1
+Authorization: Bearer {{broker-token}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "ratePercent": 4.75,
+  "startDate": "2024-01-01"
+}
+
+### Delete interest rate
+DELETE http://localhost:8080/v1/interest-rates/1
+Authorization: Bearer {{broker-token}}

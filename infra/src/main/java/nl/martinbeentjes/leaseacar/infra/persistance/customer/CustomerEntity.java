@@ -56,4 +56,37 @@ public class CustomerEntity {
   }
 
   public CustomerEntity() {}
+
+  // Getter methods
+  public Long getId() {
+    return id;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public String getAddress() {
+    return address;
+  }
+
+  public int getHouseNumber() {
+    return houseNumber;
+  }
+
+  public String getPostalCode() {
+    return postalCode;
+  }
+
+  public String getCity() {
+    return city;
+  }
+
+  public String getEmail() {
+    return email;
+  }
+
+  public String getPhoneNumber() {
+    return phoneNumber;
+  }
 }

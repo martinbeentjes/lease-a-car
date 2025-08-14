@@ -17,8 +17,10 @@ import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
+// @org.springframework.context.annotation.Import(TestcontainersConfiguration.class)
+@org.springframework.transaction.annotation.Transactional
 class LeaseRateControllerIT {
 
   @Autowired private MockMvc mockMvc;
@@ -33,7 +35,7 @@ class LeaseRateControllerIT {
   }
 
   @Test
-  @WithMockUser(roles = {"ROLE_LEASE_AGENT"})
+  @WithMockUser(roles = {"LEASE_AGENT"})
   void shouldCalculateLeaseRate() throws Exception {
     // Given - Create a car first
     CarDto carDto = createTestCar();
@@ -71,7 +73,7 @@ class LeaseRateControllerIT {
   }
 
   @Test
-  @WithMockUser(roles = {"ROLE_LEASE_AGENT"})
+  @WithMockUser(roles = {"LEASE_AGENT"})
   void shouldReturnNotFoundForNonExistentCar() throws Exception {
     // Given
     String requestJson = "{\"carId\":999,\"annualMileageKm\":45000,\"durationMonths\":60}";
@@ -88,7 +90,7 @@ class LeaseRateControllerIT {
   }
 
   @Test
-  @WithMockUser(roles = {"ROLE_LEASE_AGENT"})
+  @WithMockUser(roles = {"LEASE_AGENT"})
   void shouldReturnBadRequestForInvalidParameters() throws Exception {
     // Given
     String requestJson = "{\"carId\":1,\"annualMileageKm\":0,\"durationMonths\":60}";
@@ -105,7 +107,7 @@ class LeaseRateControllerIT {
   }
 
   @Test
-  @WithMockUser(roles = {"ROLE_LEASE_AGENT"})
+  @WithMockUser(roles = {"LEASE_AGENT"})
   void shouldCalculateCorrectLeaseRateForExampleFromReadme() throws Exception {
     // Given - Create a car with the exact specifications from README
     CarDto carDto = new CarDto();
@@ -147,20 +149,18 @@ class LeaseRateControllerIT {
   }
 
   @Test
-  @WithMockUser(roles = {"ROLE_LEASE_AGENT"})
   void shouldReturnUnauthorizedWithoutAuthentication() throws Exception {
     // Given
     String requestJson = "{\"carId\":1,\"annualMileageKm\":45000,\"durationMonths\":60}";
 
     // When & Then - This test verifies that the endpoint requires authentication
-    // Note: This test will pass because we're using @WithMockUser, but it demonstrates
-    // the security setup. In a real scenario without @WithMockUser, this would return 401.
+    // Without @WithMockUser, this should return 403 Forbidden (no valid JWT token)
     mockMvc
         .perform(
             post("/v1/lease-rates/calculate")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(requestJson))
-        .andExpect(status().isOk()); // Will be OK because of @WithMockUser
+        .andExpect(status().isForbidden()); // Should be 403 without valid JWT token
   }
 
   private CarDto createTestCar() {
